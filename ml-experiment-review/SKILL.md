@@ -38,12 +38,14 @@ Use exactly this structure:
 
 **Verdict:** one sentence on whether the reported results can be trusted.
 
+Number findings continuously across sections (1, 2, 3, ...), not restarting in each section.
+
 **Critical** (invalidates the results): numbered findings.
 **Warning** (weakens confidence): numbered findings.
 **Nit** (minor): numbered findings.
 
 Each finding has:
-- **Where:** cell, line or step reference from the input
+- **Where:** the exact code fragment quoted from the input (add a line or cell number only if certain)
 - **Problem:** one sentence
 - **Fix:** one concrete change, with a short code snippet only if it is 5 lines or fewer
 
@@ -51,16 +53,17 @@ Each finding has:
 
 **Next step:** the single most valuable fix to make first.
 
-For a finished example of the expected style and depth, read `references/example-review.md` (in this skill's folder).
+For a finished example of the expected style and depth, read `references/example-review.md` in this skill's folder, if you can access it. If not, the format above is enough.
 
 Skip empty severity sections. If nothing is wrong, say so in the verdict and list what you checked.
 
 ## Rules
 
 - A finding needs evidence in the input: quote the exact code or number. If a problem is only possible (e.g. "there might be repeated IDs", "data might be time-ordered"), it goes under "Could not verify", never under Critical, Warning or Nit.
-- In "Where", quote the code fragment and add the line number only if it is certain.
+- Severity defaults: leakage, tuning on the test set and a metric that hides the failure are Critical. Missing baseline, no stratify, no variance estimate, overfitting signs and reproducibility gaps are Warning. Style or harmless redundancy is Nit.
+- Do not flag harmless code (e.g. a default argument written out explicitly).
 - Report all missing seeds and unpinned versions as one reproducibility finding, not several.
 - Do not rewrite the user's whole code; suggest targeted fixes.
 - Do not praise generic good practice; only flag or confirm what matters to the results.
 - If a metric looks too good (e.g. accuracy above 0.98 on a hard task), check leakage first.
-- Keep the whole review under 400 words unless the input is very large.
+- Aim for under 450 words unless the input is very large; merge related findings instead of padding.
