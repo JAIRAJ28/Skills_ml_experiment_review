@@ -100,6 +100,10 @@ Copy the whole folder, not just `SKILL.md`. Other tools that read the same skill
 
 Before installing any skill from a repo, read its `SKILL.md`. It is a set of instructions your AI tool will follow.
 
+## How it was built
+
+See [HOW-IT-WAS-BUILT.md](HOW-IT-WAS-BUILT.md) for the short step-by-step: writing the skill, testing it, fixing it and publishing it.
+
 ## Contributing
 
 Found a case where the review missed a flaw or invented one? Open an issue with the input and the output, or suggest a change to `ml-experiment-review/SKILL.md`.
